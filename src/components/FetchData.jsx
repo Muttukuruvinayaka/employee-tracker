@@ -1,3 +1,4 @@
+import axios from "axios"
 import { useEffect, useState } from "react"
 
 
@@ -8,10 +9,14 @@ const FetchData = () => {
     useEffect(()=>{
         const dataFetch=async()=>{
            try{
-            const response = await fetch("https://fakestoreapi.com/users")
-            const result= await response.json()
-            console.log(result)
-            setUsers(result)
+            // const response = await fetch("https://fakestoreapi.com/users")
+            // const result= await response.json()
+            // console.log(result)
+            // setUsers(result)
+            const response = await axios.get("https://fakestoreapi.com/users")
+            console.log(response.data);
+            setUsers(response.data)
+            
            }
            catch(err){
             setError(err.message)
